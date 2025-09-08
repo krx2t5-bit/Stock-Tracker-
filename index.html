@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fa;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #222;
+    }
+    .card {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      width: 100%;
+      font-size: 16px;
+    }
+    button {
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #43a047;
+    }
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    .profit {
+      color: green;
+      font-weight: bold;
+    }
+    .loss {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>📈 My Stock Tracker</h1>
+  <div class="card">
+    <h2>Add Stock</h2>
+    <input type="text" id="name" placeholder="Stock Name">
+    <input type="number" id="buyPrice" placeholder="Buy Price">
+    <input type="number" id="currentPrice" placeholder="Current Price">
+    <input type="number" id="quantity" placeholder="Quantity">
+    <button onclick="addStock()">Add</button>
+  </div>
+
+  <div class="card">
+    <h2>My Portfolio</h2>
+    <table id="portfolioTable">
+      <tr>
+        <th>Stock</th>
+        <th>Buy Price</th>
+        <th>Current Price</th>
+        <th>Quantity</th>
+        <th>P/L</th>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    function addStock() {
+      const name = document.getElementById("name").value;
+      const buyPrice = parseFloat(document.getElementById("buyPrice").value);
+      const currentPrice = parseFloat(document.getElementById("currentPrice").value);
+      const quantity = parseFloat(document.getElementById("quantity").value);
+
+      if (!name || !buyPrice || !currentPrice || !quantity) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      const profitLoss = (currentPrice - buyPrice) * quantity;
+      const profitLossClass = profitLoss >= 0 ? "profit" : "loss";
+
+      const table = document.getElementById("portfolioTable");
+      const row = table.insertRow();
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>₹${buyPrice}</td>
+        <td>₹${currentPrice}</td>
+        <td>${quantity}</td>
+        <td class="${profitLossClass}">₹${profitLoss.toFixed(2)}</td>
+      `;
+
+      document.getElementById("name").value = "";
+      document.getElementById("buyPrice").value = "";
+      document.getElementById("currentPrice").value = "";
+      document.getElementById("quantity").value = "";
+    }
+  </script>
+</body>
+</html>
